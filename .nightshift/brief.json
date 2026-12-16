@@ -1,40 +1,40 @@
 {
   "frozen": true,
-  "created_at": "2026-10-31T04:08:37.133972+00:00",
+  "created_at": "2026-12-16T05:11:39.848476+00:00",
   "repo": "/Users/spider/REPOS/nightshift",
-  "branch": "night/2026-10-31",
-  "remaining_count": 0,
+  "branch": "night/2026-12-16",
+  "remaining_count": 2,
   "void_count": 0,
   "upgrades": [
     {
       "id": 1,
-      "title": "Make bag_exit_code robust to malformed remaining_count and cover accepted/rejected outcomes",
-      "check_command": "python -m pytest tests/test_bag_exit_code.py -q",
+      "title": "Add a sequential-bag regression test: run_bag runs targets one at a time in plan order, uses brief_size=2 in portfolio mode, and records accepted/rejected outcomes in bag.json",
+      "check_command": "python -m pytest tests/test_bag_sequential.py -q",
       "paths": [
-        "tests/test_bag_exit_code.py",
+        "tests/test_bag_sequential.py",
         "src/nightshift/bag.py"
       ],
-      "done": true,
-      "note": "landed turn 1",
+      "done": false,
+      "note": "",
       "void": false,
       "void_reason": "",
       "void_by": 0
     },
     {
       "id": 2,
-      "title": "Harden shell-form pytest addopts injection for multiple pytest invocations",
-      "check_command": "python -m pytest tests/test_host_shell_addopts_multi.py tests/test_host_pytest_addopts.py -q",
+      "title": "Harden the previously attempted shell-form pytest addopts check: quoted 'pytest' text is left alone, while real pytest invocations still get -o addopts=",
+      "check_command": "python -m pytest tests/test_host_shell_addopts_quoted.py -q",
       "paths": [
-        "tests/test_host_shell_addopts_multi.py",
+        "tests/test_host_shell_addopts_quoted.py",
         "src/nightshift/host.py"
       ],
-      "done": true,
-      "note": "landed turn 2",
+      "done": false,
+      "note": "",
       "void": false,
       "void_reason": "",
       "void_by": 0
     }
   ],
   "base_ref": "main",
-  "base_sha": "c2256bf05aa1bc5f312374e95eebaaf66ceb17c4"
+  "base_sha": "4c67a7a0655c0aaab8221bd7b79371e010e3c2c4"
 }

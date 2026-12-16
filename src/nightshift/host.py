@@ -259,10 +259,14 @@ _SHELL_PYTHON = re.compile(
 )
 
 
-def rewrite_shell_command(command: str, repo: Path | None = None) -> str:
-    quoted = shlex.quote(interpreter_for(repo))
-    # Match executable tokens only, retaining every original quoted string.
-    # Regex replacement across raw shell text used to rewrite Python source.
+def _mask_shell_text(command: str) -> str:
+    """Blank quoted strings and escapes so only real shell tokens are visible.
+
+    Quoted text is data, never a command: a check may echo the word pytest, or
+    carry a Python snippet in -c "...", and rewriting inside it corrupts the
+    string. The scan is the same one needs_shell() uses, so a token the shell
+    would read as an argument is never read as an executable here.
+    """
     masked = list(command)
     quote = ""
     escaped = False
@@ -280,7 +284,14 @@ def rewrite_shell_command(command: str, repo: Path | None = None) -> str:
         elif ch in "'\"":
             masked[i] = " "
             quote = ch
-    plain = "".join(masked)
+    return "".join(masked)
+
+
+def rewrite_shell_command(command: str, repo: Path | None = None) -> str:
+    quoted = shlex.quote(interpreter_for(repo))
+    # Match executable tokens only, retaining every original quoted string.
+    # Regex replacement across raw shell text used to rewrite Python source.
+    plain = _mask_shell_text(command)
     replacements: list[tuple[int, int, str]] = []
     for match in _SHELL_PYTHON.finditer(plain):
         start, end = match.span("exe")

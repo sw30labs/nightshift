@@ -27,7 +27,7 @@ FLAGS = "-o addopts= -rA"
 
 def _quoted(cmd: str) -> str:
     """The command with every quoted string blanked: what is left is real tokens."""
-    return "".join(_mask_shell_text(cmd).split())
+    return " ".join(_mask_shell_text(cmd).split())
 
 
 def _real_pytest(cmd: str) -> int:
@@ -47,7 +47,7 @@ def test_quoted_pytest_text_is_not_rewritten():
     assert out.startswith("echo 'pytest tests/test_x.py -q' && ")
     assert out.endswith(f"{INTERP} -m pytest {FLAGS} tests/test_x.py -q")
     assert _real_pytest(out) == 1
-    assert _quoted_pytest(out) == 1  # only the echo'd copy survives
+    assert _quoted_pytest(out) == 1  # the echo'd copy is masked; only the real call counts
 
 
 def test_double_quoted_pytest_text_is_not_rewritten():
@@ -78,8 +78,8 @@ def test_masking_blanks_quotes_and_keeps_offsets():
     masked = _mask_shell_text(cmd)
     assert len(masked) == len(cmd)
     assert masked[:4] == "echo"
-    assert "pytest" not in masked
-    assert masked.endswith("; pytest x")
+    assert masked[5:17] == " " * 12  # the quoted string, quotes included, is blanked
+    assert masked.endswith("; pytest x")  # the real token stays visible
 
 
 # --- real invocations still get the strip --------------------------------------------
@@ -125,7 +125,9 @@ def test_argv_form_is_unchanged_by_the_shell_hardening():
 
 def test_run_check_strips_addopts_and_keeps_quoted_text(tmp_path: Path):
     (tmp_path / "pytest.ini").write_text("[pytest]\naddopts = --cov=nightshift\n", encoding="utf-8")
-    (tmp_path / "test_x.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_x.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
     cmd = "echo 'pytest tests/test_x.py -q' && pytest tests/test_x.py -q"
     assert needs_shell(cmd) is True
     result = run_check(tmp_path, Upgrade(1, "quoted pytest", cmd, ["test_x.py"]), timeout=120)

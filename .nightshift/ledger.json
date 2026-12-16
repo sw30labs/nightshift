@@ -116,6 +116,40 @@
       "last_exit": 0,
       "turns": 1,
       "note": "landed turn 2"
+    },
+    {
+      "title": "Add a sequential-bag regression test: run_bag runs targets one at a time in plan order, uses brief_size=2 in portfolio mode, and records accepted/rejected outcomes in bag.json",
+      "check_command": "python -m pytest tests/test_bag_sequential.py -q",
+      "paths": [
+        "tests/test_bag_sequential.py",
+        "src/nightshift/bag.py"
+      ],
+      "check_hash": "06c225f7e824",
+      "night": "night/2026-12-16",
+      "attempted": true,
+      "done": true,
+      "voided": false,
+      "void_reason": "",
+      "last_exit": 0,
+      "turns": 1,
+      "note": "landed turn 1"
+    },
+    {
+      "title": "Harden the previously attempted shell-form pytest addopts check: quoted 'pytest' text is left alone, while real pytest invocations still get -o addopts=",
+      "check_command": "python -m pytest tests/test_host_shell_addopts_quoted.py -q",
+      "paths": [
+        "tests/test_host_shell_addopts_quoted.py",
+        "src/nightshift/host.py"
+      ],
+      "check_hash": "af42b73893af",
+      "night": "night/2026-12-16",
+      "attempted": true,
+      "done": true,
+      "voided": false,
+      "void_reason": "",
+      "last_exit": 0,
+      "turns": 2,
+      "note": "landed turn 3"
     }
   ]
 }

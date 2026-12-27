@@ -282,3 +282,7 @@ src/nightshift/
 ```
 
 Apache-2.0. Copyright 2026 Nicolas Cravino.
+
+## Repository profile
+
+- [View the repository profile](https://sw30labs.github.io/nightshift/profile/)
